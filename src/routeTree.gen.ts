@@ -10,33 +10,124 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DaftarSekolahRouteImport } from './routes/daftar-sekolah'
+import { Route as LupaPasswordRouteImport } from './routes/lupa-password'
+import { Route as MasukRouteImport } from './routes/masuk'
+import { Route as DashboardIndexRouteImport } from './routes/dashboard.index'
+import { Route as DashboardRoleRouteImport } from './routes/dashboard.$role'
+import { Route as DashboardRoleIndexRouteImport } from './routes/dashboard.$role.index'
+import { Route as DashboardRoleSectionRouteImport } from './routes/dashboard.$role.$section'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DaftarSekolahRoute = DaftarSekolahRouteImport.update({
+  id: '/daftar-sekolah',
+  path: '/daftar-sekolah',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LupaPasswordRoute = LupaPasswordRouteImport.update({
+  id: '/lupa-password',
+  path: '/lupa-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MasukRoute = MasukRouteImport.update({
+  id: '/masuk',
+  path: '/masuk',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardIndexRoute = DashboardIndexRouteImport.update({
+  id: '/dashboard/',
+  path: '/dashboard/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoleRoute = DashboardRoleRouteImport.update({
+  id: '/dashboard/$role',
+  path: '/dashboard/$role',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoleIndexRoute = DashboardRoleIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DashboardRoleRoute,
+} as any)
+const DashboardRoleSectionRoute = DashboardRoleSectionRouteImport.update({
+  id: '/$section',
+  path: '/$section',
+  getParentRoute: () => DashboardRoleRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/daftar-sekolah': typeof DaftarSekolahRoute
+  '/lupa-password': typeof LupaPasswordRoute
+  '/masuk': typeof MasukRoute
+  '/dashboard/$role': typeof DashboardRoleRouteWithChildren
+  '/dashboard/': typeof DashboardIndexRoute
+  '/dashboard/$role/$section': typeof DashboardRoleSectionRoute
+  '/dashboard/$role/': typeof DashboardRoleIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/daftar-sekolah': typeof DaftarSekolahRoute
+  '/lupa-password': typeof LupaPasswordRoute
+  '/masuk': typeof MasukRoute
+  '/dashboard': typeof DashboardIndexRoute
+  '/dashboard/$role/$section': typeof DashboardRoleSectionRoute
+  '/dashboard/$role': typeof DashboardRoleIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/daftar-sekolah': typeof DaftarSekolahRoute
+  '/lupa-password': typeof LupaPasswordRoute
+  '/masuk': typeof MasukRoute
+  '/dashboard/$role': typeof DashboardRoleRouteWithChildren
+  '/dashboard/': typeof DashboardIndexRoute
+  '/dashboard/$role/$section': typeof DashboardRoleSectionRoute
+  '/dashboard/$role/': typeof DashboardRoleIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/daftar-sekolah'
+    | '/lupa-password'
+    | '/masuk'
+    | '/dashboard/$role'
+    | '/dashboard/'
+    | '/dashboard/$role/$section'
+    | '/dashboard/$role/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/daftar-sekolah'
+    | '/lupa-password'
+    | '/masuk'
+    | '/dashboard'
+    | '/dashboard/$role/$section'
+    | '/dashboard/$role'
+  id:
+    | '__root__'
+    | '/'
+    | '/daftar-sekolah'
+    | '/lupa-password'
+    | '/masuk'
+    | '/dashboard/$role'
+    | '/dashboard/'
+    | '/dashboard/$role/$section'
+    | '/dashboard/$role/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DaftarSekolahRoute: typeof DaftarSekolahRoute
+  LupaPasswordRoute: typeof LupaPasswordRoute
+  MasukRoute: typeof MasukRoute
+  DashboardRoleRoute: typeof DashboardRoleRouteWithChildren
+  DashboardIndexRoute: typeof DashboardIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +139,79 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/daftar-sekolah': {
+      id: '/daftar-sekolah'
+      path: '/daftar-sekolah'
+      fullPath: '/daftar-sekolah'
+      preLoaderRoute: typeof DaftarSekolahRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lupa-password': {
+      id: '/lupa-password'
+      path: '/lupa-password'
+      fullPath: '/lupa-password'
+      preLoaderRoute: typeof LupaPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/masuk': {
+      id: '/masuk'
+      path: '/masuk'
+      fullPath: '/masuk'
+      preLoaderRoute: typeof MasukRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard/': {
+      id: '/dashboard/'
+      path: '/dashboard'
+      fullPath: '/dashboard/'
+      preLoaderRoute: typeof DashboardIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard/$role': {
+      id: '/dashboard/$role'
+      path: '/dashboard/$role'
+      fullPath: '/dashboard/$role'
+      preLoaderRoute: typeof DashboardRoleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard/$role/': {
+      id: '/dashboard/$role/'
+      path: '/'
+      fullPath: '/dashboard/$role/'
+      preLoaderRoute: typeof DashboardRoleIndexRouteImport
+      parentRoute: typeof DashboardRoleRoute
+    }
+    '/dashboard/$role/$section': {
+      id: '/dashboard/$role/$section'
+      path: '/$section'
+      fullPath: '/dashboard/$role/$section'
+      preLoaderRoute: typeof DashboardRoleSectionRouteImport
+      parentRoute: typeof DashboardRoleRoute
+    }
   }
 }
 
+interface DashboardRoleRouteChildren {
+  DashboardRoleSectionRoute: typeof DashboardRoleSectionRoute
+  DashboardRoleIndexRoute: typeof DashboardRoleIndexRoute
+}
+
+const DashboardRoleRouteChildren: DashboardRoleRouteChildren = {
+  DashboardRoleSectionRoute: DashboardRoleSectionRoute,
+  DashboardRoleIndexRoute: DashboardRoleIndexRoute,
+}
+
+const DashboardRoleRouteWithChildren = DashboardRoleRoute._addFileChildren(
+  DashboardRoleRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DaftarSekolahRoute: DaftarSekolahRoute,
+  LupaPasswordRoute: LupaPasswordRoute,
+  MasukRoute: MasukRoute,
+  DashboardRoleRoute: DashboardRoleRouteWithChildren,
+  DashboardIndexRoute: DashboardIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
