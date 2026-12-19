@@ -9,7 +9,7 @@ export function useSignOut() {
   return useCallback(async () => {
     await queryClient.cancelQueries();
     queryClient.clear();
-    if (supabase) await supabase.auth.signOut();
+    await supabase.auth.signOut();
     await navigate({ to: "/masuk", replace: true });
   }, [queryClient, navigate]);
 }

@@ -32,5 +32,5 @@ use the editor.
 ## SIHADIR conventions
 
 - Role dashboards are data-driven: menus, stat cards and table columns live in `src/lib/roles.ts` and render through `/dashboard/$role` and `/dashboard/$role/$section`. Why: one shell serves all four roles; add a menu by adding config, not a route.
-- `src/lib/backend.ts` holds `BACKEND_CONNECTED`. While false, screens show "data belum tersedia" and forms show a not-active notice; never hard-code sample records. Why: the owner forbids fake data and fake auth claims.
+- Backend is Lovable Cloud (not a user-managed Supabase project). `src/lib/backend.ts` holds `BACKEND_CONNECTED`; flip it to true only once auth and data reads are really wired. While false, screens show "data belum tersedia" and forms show a not-active notice; never hard-code sample records. Why: the owner forbids fake data and fake auth claims.
 - UI copy is Indonesian; route paths are Indonesian (`/masuk`, `/daftar-sekolah`, `/lupa-password`).

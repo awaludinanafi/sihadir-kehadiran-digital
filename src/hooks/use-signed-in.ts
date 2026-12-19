@@ -5,7 +5,6 @@ import { supabase } from "@/integrations/supabase/client";
 export function useSignedIn(): boolean {
   const [signedIn, setSignedIn] = useState(false);
   useEffect(() => {
-    if (!supabase) return;
     let active = true;
     void supabase.auth.getSession().then(({ data }) => {
       if (active) setSignedIn(Boolean(data.session));

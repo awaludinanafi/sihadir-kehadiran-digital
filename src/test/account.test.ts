@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { isValidSupabaseConfig } from "@/integrations/supabase/config";
 import { authErrorMessage, pickRole } from "@/lib/auth/account";
 
 describe("peran akun", () => {
@@ -12,15 +11,6 @@ describe("peran akun", () => {
     expect(pickRole(["siswa", "super_admin"])).toBe("super-admin");
     expect(pickRole([])).toBeNull();
     expect(pickRole(["pemilik"])).toBeNull();
-  });
-});
-
-describe("sambungan Supabase", () => {
-  it("dianggap belum tersambung bila alamat atau kunci kosong", () => {
-    expect(isValidSupabaseConfig("", "")).toBe(false);
-    expect(isValidSupabaseConfig("https://abc.supabase.co", "")).toBe(false);
-    expect(isValidSupabaseConfig("http://abc.supabase.co", "x".repeat(40))).toBe(false);
-    expect(isValidSupabaseConfig("https://abc.supabase.co/", "x".repeat(40))).toBe(true);
   });
 });
 
